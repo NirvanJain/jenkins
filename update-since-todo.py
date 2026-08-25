@@ -7,6 +7,8 @@ import os
 import shutil
 import subprocess
 
+import utils.transport
+import utils.session
 GIT = shutil.which("git")
 
 
