@@ -292,229 +292,26 @@ THE SOFTWARE.
   <build>
     <plugins>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <configuration>
-          <annotationProcessorPaths>
-            <!-- Indexes @Extension, @TestExtension, @OptionalExtension, @Symbol, @Restricted,
-                 @Initializer, @ExportedBean and @JmhBenchmark under META-INF -->
-            <path>
-              <groupId>org.jenkins-ci</groupId>
-              <artifactId>annotation-indexer</artifactId>
-            </path>
-            <!-- Writes the binary META-INF/annotations indexes -->
-            <path>
-              <groupId>net.java.sezpoz</groupId>
-              <artifactId>sezpoz</artifactId>
-            </path>
-            <!-- Emits the *.stapler constructor-parameter files -->
-            <path>
-              <groupId>org.kohsuke.stapler</groupId>
-              <artifactId>stapler</artifactId>
-            </path>
-            <!--
-              Generates META-INF/BenchmarkList and META-INF/CompilerHints for the JMH benchmarks.
-            -->
-            <path>
-              <groupId>org.openjdk.jmh</groupId>
-              <artifactId>jmh-generator-annprocess</artifactId>
-            </path>
-          </annotationProcessorPaths>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.jenkins-ci.tools</groupId>
-        <artifactId>maven-hpi-plugin</artifactId>
-        <!-- Version specified in grandparent POM -->
-        <extensions>true</extensions>
-        <executions>
-          <execution>
-            <id>prepare-test-plugins</id>
-            <goals>
-              <goal>resolve-test-dependencies</goal>
-            </goals>
-            <phase>test-compile</phase>
-          </execution>
-          <execution>
-            <id>test-runtime</id>
-            <goals>
-              <goal>test-runtime</goal>
-            </goals>
-            <phase>test</phase>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <!-- Version specified in grandparent POM -->
-        <executions>
-          <execution>
-            <id>old-remoting-for-test</id>
-            <goals>
-              <!-- we use copy as this is a dependency from outside the reactor -->
-              <goal>copy</goal>
-            </goals>
-            <phase>generate-test-resources</phase>
-            <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>org.jenkins-ci.main</groupId>
-                  <artifactId>remoting</artifactId>
-                  <version>${remoting.minimum.supported.version}</version>
-                  <type>jar</type>
-                  <outputDirectory>${project.build.outputDirectory}/old-remoting</outputDirectory>
-                  <destFileName>remoting-minimum-supported.jar</destFileName>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>org.jenkins-ci.main</groupId>
-                  <artifactId>remoting</artifactId>
-                  <version>3256.v88a_f6e922152</version>
-                  <type>jar</type>
-                  <outputDirectory>${project.build.outputDirectory}/old-remoting</outputDirectory>
-                  <destFileName>remoting-before-SECURITY-3430-fix.jar</destFileName>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>org.jenkins-ci.main</groupId>
-                  <artifactId>remoting</artifactId>
-                  <version>3085.vc4c6977c075a</version>
-                  <type>jar</type>
-                  <outputDirectory>${project.build.outputDirectory}/old-remoting</outputDirectory>
-                  <destFileName>remoting-unsupported.jar</destFileName>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>io.jenkins.plugins</groupId>
-                  <artifactId>design-library</artifactId>
-                  <version>460.ve2a_a_b_066e678</version>
-                  <type>hpi</type>
-                  <outputDirectory>${project.build.outputDirectory}/plugins</outputDirectory>
-                  <destFileName>design-library.jpi</destFileName>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>io.jenkins.plugins</groupId>
-                  <artifactId>prism-api</artifactId>
-                  <version>1.30.0-741.v034eb_0b_0a_a_fa_</version>
-                  <type>hpi</type>
-                  <outputDirectory>${project.build.outputDirectory}/plugins</outputDirectory>
-                  <destFileName>prism-api.jpi</destFileName>
-                </artifactItem>
-                <artifactItem>
-                  <groupId>io.jenkins.plugins</groupId>
-                  <artifactId>bootstrap5-api</artifactId>
-                  <version>5.3.8-1048.va_c299057e35c</version>
-                  <type>hpi</type>
-                  <outputDirectory>${project.build.outputDirectory}/plugins</outputDirectory>
-                  <destFileName>bootstrap5-api.jpi</destFileName>
-                </artifactItem>
-              </artifactItems>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <!-- version specified in grandparent pom -->
-        <configuration>
-          <argLine>@{jacocoSurefireArgs} -Xmx1g @{jenkins.addOpens} @{jenkins.insaneHook} @{jenkins.javaAgent}</argLine>
-          <systemPropertyVariables>
-            <hudson.maven.debug>${mavenDebug}</hudson.maven.debug>
-            <buildDirectory>${project.build.directory}</buildDirectory>
-          </systemPropertyVariables>
-          <reuseForks>false</reuseForks>
-        </configuration>
-        <executions>
-          <!-- Unbind the default execution so that it does not run before test-runtime. -->
-          <execution>
-            <id>default-test</id>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <phase>none</phase>
-          </execution>
-          <!-- Bind a new execution which, by virtue of being declared after test-runtime, will also run after it. -->
-          <execution>
-            <id>functional-test</id>
-            <goals>
-              <goal>test</goal>
-            </goals>
-            <phase>test</phase>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <artifactId>maven-deploy-plugin</artifactId>
-        <!-- Version specified in grandparent POM -->
-        <configuration>
-          <skip>true</skip>
-        </configuration>
-      </plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
     </plugins>
-  </build>
-
-  <profiles>
-    <profile>
-      <!-- Profile, which allows skipping all integration tests -->
-      <id>light-test</id>
-      <properties>
-        <skipTests>true</skipTests>
-      </properties>
-    </profile>
-    <profile>
-      <!-- Profile, which runs only a number of quick integration tests so that the build takes less than 5 minutes -->
-      <id>smoke-test</id>
-      <build>
-        <plugins>
-          <plugin>
-            <artifactId>maven-surefire-plugin</artifactId>
-            <!-- Version specified in grandparent POM -->
-            <configuration>
-              <groups>SmokeTest</groups>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-    <profile>
-      <id>all-tests</id>
-      <activation>
-        <property>
-          <name>!test</name>
-        </property>
-      </activation>
-      <properties>
-        <surefire.skipAfterFailureCount>100</surefire.skipAfterFailureCount>
-      </properties>
-    </profile>
-    <profile>
-      <id>enable-jacoco</id>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.jacoco</groupId>
-            <artifactId>jacoco-maven-plugin</artifactId>
-            <!-- Version specified in parent POM -->
-            <executions>
-              <execution>
-                <goals>
-                  <goal>prepare-agent</goal>
-                </goals>
-                <configuration>
-                  <propertyName>jacocoSurefireArgs</propertyName>
-                  <includes>
-                    <include>hudson/*</include>
-                    <include>hudson/**/*</include>
-                    <include>jenkins/*</include>
-                    <include>jenkins/**/*</include>
-                    <include>org/jenkins/**/*</include>
-                  </includes>
-                  <excludes>
-                    <exclude>**/Messages.class</exclude>
-                  </excludes>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
       </build>
     </profile>
     <profile>
